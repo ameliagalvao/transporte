@@ -35,15 +35,21 @@ public class EntregaPedido {
     private LocalDateTime dataSaida;
     private LocalDateTime dataEntrega;
     private LocalDateTime dataDevolucao;
+    private String destinatario;
+    private LocalDateTime dataAutorizacao;
+    private String observacoes;
 
-    public EntregaPedido(UUID pedidoId, EnderecoEntrega endereco) {
+    public EntregaPedido(UUID pedidoId, EnderecoEntrega endereco, String destinatario, LocalDateTime dataAutorizacao, String observacoes) {
+        this.destinatario = destinatario;
         this.id = UUID.randomUUID();
         this.pedidoId = pedidoId;
+        this.dataAutorizacao = dataAutorizacao;
+        this.observacoes = observacoes;
         this.endereco = endereco;
         this.status = StatusEntrega.AGUARDANDO_COLETA;
     }
 
-    public void iniciarTransporte() {
+    public void iniciarEntrega() {
         if (status != StatusEntrega.AGUARDANDO_COLETA) {
             throw new IllegalStateException("Transporte só pode iniciar a partir de 'AGUARDANDO_COLETA'.");
         }
@@ -60,10 +66,16 @@ public class EntregaPedido {
     }
 
     public void registrarExtravio() {
+        if (status != StatusEntrega.EM_TRANSITO) {
+            throw new IllegalStateException("Extravio só pode ser registrado durante o transporte.");
+        }
         this.status = StatusEntrega.EXTRAVIADO;
     }
 
     public void registrarDevolucao() {
+        if (status != StatusEntrega.ENTREGUE) {
+            throw new IllegalStateException("Devolução só pode ocorrer após entrega.");
+        }
         this.status = StatusEntrega.DEVOLVIDO;
         this.dataDevolucao = LocalDateTime.now();
     }
