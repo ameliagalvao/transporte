@@ -9,12 +9,12 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
-public class TransporteService {
+public class EntregaPedidoService {
 
     private final EntregaPedidoRepository repository;
 
     @Transactional
-    public void processarEnvio(PedidoAutorizadoParaEntregaEvent event) {
+    public void processar(PedidoAutorizadoParaEntregaEvent event) {
         EntregaPedido entrega = new EntregaPedido(
                 event.pedidoId(),
                 event.endereco(),
@@ -22,8 +22,6 @@ public class TransporteService {
                 event.dataAutorizacao(),
                 event.observacoes()
         );
-
-        entrega.iniciarEntrega();
 
         repository.save(entrega);
     }

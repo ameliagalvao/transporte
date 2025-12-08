@@ -1,6 +1,6 @@
 package com.petfriends.transporte.config;
 
-import com.petfriends.transporte.service.TransporteService;
+import com.petfriends.transporte.service.EntregaPedidoService;
 import com.petfriends.transporte.event.PedidoAutorizadoParaEntregaEvent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
@@ -12,11 +12,9 @@ import java.util.function.Consumer;
 @RequiredArgsConstructor
 public class PedidoEventConsumerConfig {
 
-    private final TransporteService transporteService;
-
     @Bean
-    public Consumer<PedidoAutorizadoParaEntregaEvent> pedidoAutorizadoParaEntregaListener() {
-        return evento -> transporteService.processarEnvio(evento);
+    public Consumer<PedidoAutorizadoParaEntregaEvent> consumer(EntregaPedidoService service) {
+        return service::processar;
     }
 
 }
